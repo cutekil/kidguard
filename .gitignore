@@ -1,0 +1,15 @@
+# Swift build artifacts
+Agent/.build/
+Viewer/.build/
+dist/*.zip
+*.o
+*.d
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Xcode
+*.xcuserdata
+*.xcworkspace
+DerivedData/

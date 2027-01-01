@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Bundle identity -->
+    <key>CFBundleIdentifier</key>
+    <string>com.kidguard.agent</string>
+    <key>CFBundleName</key>
+    <string>KidGuard</string>
+    <key>CFBundleDisplayName</key>
+    <string>KidGuard</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleExecutable</key>
+    <string>KidGuardAgent</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
+
+    <!-- macOS 13 minimum (ScreenCaptureKit v2) -->
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+
+    <!-- Menu-bar-only: no Dock icon, no main window -->
+    <key>LSUIElement</key>
+    <true/>
+
+    <!-- Permission usage descriptions shown by macOS -->
+    <key>NSCameraUsageDescription</key>
+    <string>KidGuard streams your camera to your parent so they can see you're safe.</string>
+
+    <!-- Screen Recording: user must grant in System Settings ▸ Privacy ▸ Screen Recording.
+         macOS does not show an automatic alert for screen recording — the install
+         guide instructs the parent to do this step. -->
+
+    <!-- Allow HTTP connections to agent on the local network -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+
+    <!-- Bonjour service types published by this app -->
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_kidguard._tcp</string>
+    </array>
+
+    <!-- Local network access (macOS 14+) -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>KidGuard uses your local network to stream to your parent's Mac.</string>
+</dict>
+</plist>

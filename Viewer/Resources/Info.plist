@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.kidguard.viewer</string>
+    <key>CFBundleName</key>
+    <string>KidGuard Viewer</string>
+    <key>CFBundleDisplayName</key>
+    <string>KidGuard Viewer</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleExecutable</key>
+    <string>KidGuardViewer</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+
+    <!-- Menu-bar-only: no Dock icon -->
+    <key>LSUIElement</key>
+    <true/>
+
+    <!-- Allow HTTP to agent on local network -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+        <!-- Allow plain HTTP to .local addresses from WKWebView -->
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>local</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+                <key>NSIncludesSubdomains</key>
+                <true/>
+            </dict>
+        </dict>
+    </dict>
+
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_kidguard._tcp</string>
+    </array>
+
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>KidGuard Viewer connects to your child's Mac on the local network.</string>
+</dict>
+</plist>
